@@ -1,0 +1,101 @@
+.dt-wrap {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+}
+
+.dt-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: min(100%, calc(86px + 88px * var(--dt-rows)));
+  padding: 14px;
+  border-spacing: 0;
+  border-radius: var(--cart-radius-card);
+  background: var(--cart-light-bg-paper);
+  box-shadow: var(--cart-shadow-contact);
+  color: var(--cart-light-ink);
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-medium);
+}
+
+.dt-panel thead {
+  display: grid;
+  flex: 0 0 min(58px, calc(100% / (var(--dt-rows) + 1)));
+}
+
+.dt-panel tbody {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: repeat(var(--dt-rows), minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.dt-panel tr {
+  display: grid;
+  grid-template-columns: var(--dt-columns);
+  align-items: stretch;
+  border-radius: var(--cart-radius-box);
+  overflow: hidden;
+}
+
+.dt-panel thead tr {
+  background: var(--cart-blue);
+  color: var(--cart-dark-title);
+  font-weight: var(--cart-weight-body-bold);
+}
+
+.dt-panel tbody tr {
+  background: var(--cart-light-bg-warm-1);
+}
+
+.dt-panel tbody tr:nth-child(even) {
+  background: var(--cart-light-bg-warm-2);
+}
+
+.dt-panel th,
+.dt-panel td {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 12px;
+  text-align: left;
+  container-type: size;
+}
+
+.dt-text {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  /* 按全角字估算一至三行分别容得下的字号。即使各格都写满，行也留在槽内。 */
+  --dt-one-line: min(calc(100cqi / var(--dt-chars)), 70cqb);
+  --dt-two-lines: min(calc(200cqi / (var(--dt-chars) + 1)), 35cqb);
+  --dt-three-lines: min(calc(300cqi / (var(--dt-chars) + 2)), 23cqb);
+  font-size: min(24px, max(var(--dt-one-line), var(--dt-two-lines), var(--dt-three-lines)));
+  line-height: 1.4;
+}
+
+.dt-masked .dt-text::before {
+  content: '';
+  display: inline-block;
+  width: 0.95em;
+  height: 0.58em;
+  margin-right: 0.25em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: repeating-linear-gradient(125deg, currentColor 0 2px, transparent 2px 4px);
+  vertical-align: 0.05em;
+}
+
+.dt-panel tbody tr.dt-row-highlight {
+  background: color-mix(in srgb, var(--cart-box-sand), var(--cart-light-bg-paper) calc(26% + var(--dt-lift)));
+}
+
+.dt-cell-highlight {
+  background: color-mix(in srgb, var(--cart-blue), var(--cart-light-bg-paper) var(--dt-lift));
+  color: var(--cart-dark-title);
+  font-weight: var(--cart-weight-body-bold);
+}

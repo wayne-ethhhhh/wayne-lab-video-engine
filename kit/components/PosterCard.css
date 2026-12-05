@@ -1,0 +1,72 @@
+.pc-wrap {
+  box-sizing: border-box;
+  will-change: auto;
+}
+
+.pc-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--cart-radius-card-lg);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--cart-shadow-contact);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.pc-title-slot {
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--cart-radius-pill);
+  background: rgba(255,255,255,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-bold);
+  font-size: 20px;
+  color: var(--cart-light-ink);
+}
+
+.pc-art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  min-height: 0;
+}
+
+.pc-art-svg {
+  width: 72%;
+  height: 72%;
+  overflow: visible;
+}
+
+.pc-bouquet-group {
+  /* 前景拍点脈冲只改这个 g 的 transform(scale),二维,不写 translate3d。 */
+  will-change: auto;
+}
+
+.pc-price-bar {
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--cart-radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: none;
+}
+
+.pc-price-text {
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-title);
+  font-size: 28px;
+  color: #FFFFFF;
+}
+
+.pc-price-garbled .pc-price-text {
+  letter-spacing: 0.08em;
+}

@@ -1,0 +1,119 @@
+/*
+ * 卡通风解说模板 —— 唯一的颜色 / 字体 / 结构变量来源。
+ * 所有组件禁止写散装色值或裸字体名,一律引用这里的 --cart-* 变量。
+ * 亮场与暗场是两套完全独立的调色板,组件按 scene.mode 选用对应前缀,
+ * 不要在同一镜里对半切开两套底。
+ */
+
+:root {
+  /* ---------- 字体 ---------- */
+  --cart-font-family: "Noto Sans SC", "MiSans", "Alibaba PuHuiTi", "PingFang SC", sans-serif;
+  --cart-font-family-en: "Noto Sans SC", "MiSans", "Alibaba PuHuiTi", sans-serif;
+  --cart-weight-title: 800;
+  --cart-weight-body-bold: 700;
+  --cart-weight-body-medium: 600;
+
+  /* ---------- 画布与安全区(与 engine/validator.js 的常量保持一致) ---------- */
+  --cart-stage-w: 1080px;
+  --cart-stage-h: 1920px;
+  --cart-safe-x: 60px;
+  --cart-safe-y: 160px;
+  --cart-safe-w: 860px;
+  --cart-safe-h: 1340px;
+  --cart-axis-x: 490px;
+  --cart-stage-main-top: 230px;
+  --cart-stage-main-bottom: 1300px;
+  --cart-caption-top: 1320px;
+  --cart-caption-bottom: 1490px;
+
+  /* ---------- 亮场:纸白与暖纸 ---------- */
+  --cart-light-bg-paper: #FAF9FD;
+  --cart-light-bg-warm-1: #F6F4EE;
+  --cart-light-bg-warm-2: #EDE9E3;
+  --cart-light-dot-color: #DAD4C7;
+  --cart-light-dot-size: 2px;
+  --cart-light-dot-gap: 32px;
+  --cart-light-shelf: #E5D5C6;
+  --cart-light-shelf-dark: #D2BBA4;
+  --cart-light-ink: #1C1A22;
+
+  /* ---------- 亮场:功能色 ---------- */
+  --cart-blue: #2359D2;
+  --cart-red: #DE413B;
+  --cart-coral: #E58373;
+  --cart-purple: #836DD0;
+  --cart-mint: #67D09F;
+
+  /* ---------- 亮场:匿名方盒轮换色(中等饱和) ---------- */
+  --cart-box-coral: #E79488;
+  --cart-box-mint: #8CD2B4;
+  --cart-box-sky: #8FB6E6;
+  --cart-box-sand: #E3C486;
+  --cart-box-lavender: #AFA0E0;
+  --cart-box-pink: #E7AEC6;
+
+  /* ---------- 暗场:空黑与紫黑晕 ---------- */
+  --cart-dark-bg-void: #090A0F;
+  --cart-dark-bg-halo: #1E1420;
+  --cart-dark-star: #F4F1FA;
+  --cart-dark-card: #FBFAFE;
+  --cart-dark-title: #FBFAFE;
+  --cart-dark-ink: #FBFAFE;
+
+  /* ---------- 暗场:渐变编号 / 帽条 ---------- */
+  --cart-grad-from: #5B7CFA;
+  --cart-grad-to: #E58BB8;
+  --cart-grad-angle: 90deg;
+
+  /* ---------- 结构:圆角 / 阴影 ---------- */
+  --cart-radius-box: 20px;
+  --cart-radius-card: 28px;
+  --cart-radius-card-lg: 32px;
+  --cart-radius-pill: 999px;
+  --cart-shadow-contact: 0 6px 10px rgba(9, 10, 15, 0.14);
+  --cart-shadow-contact-soft: 0 4px 8px rgba(9, 10, 15, 0.10);
+
+  /* ---------- 顶栏(ProgressNav) ---------- */
+  --cart-topbar-h: 48px;
+  --cart-topbar-top: 160px;
+  --cart-topbar-bg: #090A0F;
+  --cart-topbar-track: #2A2A32;
+  --cart-topbar-fill: #6B6B6B;
+  --cart-topbar-label: #FBFAFE;
+  --cart-topbar-label-dim: #8A8A93;
+
+  /* ---------- 字幕 ---------- */
+  --cart-caption-fill: #FBFAFE;
+  --cart-caption-stroke: #090A0F;
+  --cart-caption-size: 36px;
+  --cart-caption-weight: 700;
+
+  /* ---------- 价签 ---------- */
+  --cart-tag-red-bg: var(--cart-red);
+  --cart-tag-red-fg: #FFFFFF;
+  --cart-tag-plain-bg: #FFFFFF;
+  --cart-tag-plain-fg: #1C1A22;
+
+  /* ---------- 对勾 / 虚线空位 ---------- */
+  --cart-check-bg: var(--cart-mint);
+  --cart-check-fg: #FFFFFF;
+  --cart-dashed-border: #B9B2C7;
+
+  /* ---------- 演示数据角标 ---------- */
+  --cart-demo-badge-bg: rgba(9, 10, 15, 0.72);
+  --cart-demo-badge-fg: #FBFAFE;
+  --cart-demo-badge-radius: var(--cart-radius-pill);
+
+  /* ---------- 吉祥物(HostMascot) ---------- */
+  --cart-mascot-body: #FBFAFE;
+  --cart-mascot-outline: #1C1A22;
+  --cart-mascot-coat: #DCE6F7;
+  --cart-mascot-accent: var(--cart-purple);
+
+  /* ---------- 扁平人物(FlatCharacter) ---------- */
+  --cart-fc-head: #F2C9A0;
+  --cart-fc-outfit-a: var(--cart-blue);
+  --cart-fc-outfit-b: var(--cart-coral);
+  --cart-fc-outfit-c: var(--cart-mint);
+  --cart-fc-outfit-d: var(--cart-purple);
+}

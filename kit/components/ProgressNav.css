@@ -1,0 +1,57 @@
+.pn-bar {
+  position: absolute;
+  left: 0;
+  top: 160px;
+  width: 1080px;
+  height: 48px;
+  background: var(--cart-topbar-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 60px;
+  overflow: hidden;
+}
+
+.pn-track {
+  position: relative;
+  width: 960px; /* 1080 - 60*2,与安全区左右边界对齐 */
+  height: 6px;
+  margin: 0 auto;
+  border-radius: var(--cart-radius-pill);
+  background: var(--cart-topbar-track);
+  overflow: hidden;
+}
+
+.pn-fill {
+  position: absolute;
+  left: -60px; /* 配合公式 x = 1080*frame/总帧,从画布左边界 0 起算,
+                  track 本身左移了 60px 的 padding,这里补偿回去 */
+  top: 0;
+  height: 100%;
+  width: 0px;
+  background: var(--cart-topbar-fill);
+  border-radius: var(--cart-radius-pill);
+}
+
+.pn-labels {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 2px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.pn-label {
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-medium);
+  font-size: 18px;
+  color: var(--cart-topbar-label-dim);
+  line-height: 1;
+}
+
+.pn-label-active {
+  color: var(--cart-topbar-label);
+  font-weight: var(--cart-weight-body-bold);
+}

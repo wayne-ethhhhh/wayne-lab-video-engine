@@ -1,0 +1,30 @@
+.demo-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--cart-demo-badge-radius);
+  background: var(--cart-demo-badge-bg);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: var(--cart-demo-badge-fg);
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-bold);
+  font-size: 22px;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.demo-badge-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cart-mint);
+  flex-shrink: 0;
+}
+
+.demo-badge-text {
+  letter-spacing: 0.02em;
+}

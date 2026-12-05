@@ -1,0 +1,461 @@
+{
+  "fps": 30,
+  "meta": {
+    "title": "一份周报,改了三版(演示)",
+    "mock": true,
+    "cartoon": true,
+    "bpm": 112.5,
+    "bpmOffsetSec": 0.074,
+    "bgm": "bgm_placeholder.wav",
+    "chapters": [
+      {
+        "label": "问题",
+        "atFrame": 0
+      },
+      {
+        "label": "现场",
+        "atFrame": 98
+      },
+      {
+        "label": "揭晓",
+        "atFrame": 402
+      },
+      {
+        "label": "核对",
+        "atFrame": 690
+      }
+    ],
+    "captions": [
+      {
+        "fromFrame": 0,
+        "toFrame": 98,
+        "zh": "一份周报,改了三版",
+        "en": "Three drafts"
+      },
+      {
+        "fromFrame": 98,
+        "toFrame": 226,
+        "zh": "来不及了,今天就要交",
+        "en": "Due today"
+      },
+      {
+        "fromFrame": 226,
+        "toFrame": 402,
+        "zh": "现场:周三交稿日",
+        "en": "Wednesday deadline"
+      },
+      {
+        "fromFrame": 402,
+        "toFrame": 530,
+        "zh": "三天,换来三版改稿",
+        "en": "Three days, three drafts"
+      },
+      {
+        "fromFrame": 530,
+        "toFrame": 690,
+        "zh": "划掉草稿,写上终稿",
+        "en": "Strike it, fix it"
+      },
+      {
+        "fromFrame": 690,
+        "toFrame": 786,
+        "zh": "数字和措辞,你来核对",
+        "en": "You still check it"
+      },
+      {
+        "fromFrame": 786,
+        "toFrame": 882,
+        "zh": "初稿归它,定稿归你",
+        "en": "You make the final call"
+      }
+    ],
+    "sfx": [
+      {
+        "atFrame": 0,
+        "cue": "power"
+      },
+      {
+        "atFrame": 112,
+        "cue": "paper"
+      },
+      {
+        "atFrame": 158,
+        "cue": "tick"
+      },
+      {
+        "atFrame": 230,
+        "cue": "paper"
+      },
+      {
+        "atFrame": 266,
+        "cue": "tick"
+      },
+      {
+        "atFrame": 408,
+        "cue": "paper"
+      },
+      {
+        "atFrame": 510,
+        "cue": "slam"
+      },
+      {
+        "atFrame": 532,
+        "cue": "paper"
+      },
+      {
+        "atFrame": 550,
+        "cue": "error"
+      },
+      {
+        "atFrame": 580,
+        "cue": "click"
+      },
+      {
+        "atFrame": 692,
+        "cue": "paper"
+      },
+      {
+        "atFrame": 788,
+        "cue": "paper"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "ask",
+      "durationFrames": 98,
+      "mode": "light",
+      "components": [
+        {
+          "type": "BeatPulseField",
+          "props": {
+            "seed": 101
+          }
+        },
+        {
+          "type": "TitleLockup",
+          "props": {
+            "mainLine1": "一份周报",
+            "mainLine2": "改了3版",
+            "subtitleEn": "Three drafts of one report",
+            "enterLocalFrame": 0,
+            "enterDurationFrames": 1
+          }
+        },
+        {
+          "type": "ShelfGrid",
+          "props": {
+            "rows": 2,
+            "cols": 4,
+            "cells": [
+              {
+                "empty": false
+              },
+              {
+                "empty": false
+              },
+              {
+                "empty": true
+              },
+              {
+                "empty": false
+              },
+              {
+                "empty": true
+              },
+              {
+                "empty": false
+              },
+              {
+                "empty": false
+              },
+              {
+                "empty": true
+              }
+            ],
+            "enterLocalFrame": 0,
+            "enterDurationFrames": 1,
+            "firstCellRevealLocalFrame": 10,
+            "cellRevealStepFrames": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "specifics",
+      "durationFrames": 128,
+      "mode": "dark",
+      "transitionIn": {
+        "type": "erase",
+        "frames": 10
+      },
+      "components": [
+        {
+          "type": "BeatPulseField",
+          "props": {
+            "seed": 202
+          }
+        },
+        {
+          "type": "ChatCard",
+          "props": {
+            "thread": [
+              {
+                "side": "left",
+                "name": "同事",
+                "text": "周报今天要交"
+              },
+              {
+                "side": "right",
+                "name": "小林",
+                "text": "我还有3处要改"
+              },
+              {
+                "side": "left",
+                "name": "同事",
+                "text": "来不及了"
+              }
+            ],
+            "panelEnterLocalFrame": 0,
+            "panelEnterDurationFrames": 1,
+            "firstRevealLocalFrame": 10,
+            "revealBeatStepFrames": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "see-on-site",
+      "durationFrames": 176,
+      "mode": "light",
+      "transitionIn": {
+        "type": "slide",
+        "frames": 10
+      },
+      "components": [
+        {
+          "type": "BeatPulseField",
+          "props": {
+            "seed": 303
+          }
+        },
+        {
+          "type": "PosterCard",
+          "props": {
+            "variant": "spring",
+            "titleSlotText": "周报封面",
+            "priceText": "第?版",
+            "priceGarbled": true,
+            "enterLocalFrame": 0,
+            "enterDurationFrames": 1
+          }
+        },
+        {
+          "type": "CalendarStrip",
+          "props": {
+            "days": [
+              {
+                "dateNum": 2,
+                "dayLabel": "周一"
+              },
+              {
+                "dateNum": 3,
+                "dayLabel": "周二"
+              },
+              {
+                "dateNum": 4,
+                "dayLabel": "周三",
+                "highlight": true,
+                "highlightCaption": "交稿日"
+              },
+              {
+                "dateNum": 5,
+                "dayLabel": "周四"
+              },
+              {
+                "dateNum": 6,
+                "dayLabel": "周五"
+              }
+            ],
+            "enterLocalFrame": 0,
+            "enterDurationFrames": 1,
+            "cellRevealStepFrames": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepare-slam",
+      "durationFrames": 128,
+      "mode": "light",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "components": [
+        {
+          "type": "BeatPulseField",
+          "props": {
+            "seed": 404
+          }
+        },
+        {
+          "type": "PriceTagPair",
+          "props": {
+            "left": {
+              "label": "耗时",
+              "value": 3,
+              "kind": "days",
+              "unit": "天",
+              "tone": "plain"
+            },
+            "right": {
+              "label": "改稿",
+              "value": "?",
+              "kind": "count",
+              "unit": "版",
+              "tone": "red"
+            },
+            "enterLocalFrame": 0,
+            "enterDurationFrames": 1,
+            "rightDelayFrames": 10
+          }
+        },
+        {
+          "type": "NumberSlam",
+          "props": {
+            "kind": "count",
+            "label": "改稿版数",
+            "value": 3,
+            "unit": "版",
+            "hitAtLocalFrame": 108,
+            "chargeStartLocalFrame": 84,
+            "settleFrames": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-up",
+      "durationFrames": 160,
+      "mode": "light",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "components": [
+        {
+          "type": "BeatPulseField",
+          "props": {
+            "seed": 505
+          }
+        },
+        {
+          "type": "PosterCard",
+          "props": {
+            "variant": "spring",
+            "titleSlotText": "周报封面",
+            "priceText": "终稿v3",
+            "priceGarbled": false,
+            "priceTextHidden": true,
+            "enterLocalFrame": 0,
+            "enterDurationFrames": 1
+          }
+        },
+        {
+          "type": "StrikeRewrite",
+          "props": {
+            "mode": "inline",
+            "oldText": "草稿v1",
+            "newText": "终稿v3",
+            "enterLocalFrame": 0,
+            "enterDurationFrames": 1,
+            "strikeAtLocalFrame": 20,
+            "strikeDurationFrames": 10,
+            "rewriteAtLocalFrame": 50,
+            "rewriteDurationFrames": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "judgment",
+      "durationFrames": 96,
+      "mode": "dark",
+      "transitionIn": {
+        "type": "erase",
+        "frames": 10
+      },
+      "components": [
+        {
+          "type": "BeatPulseField",
+          "props": {
+            "seed": 606
+          }
+        },
+        {
+          "type": "TitleLockup",
+          "props": {
+            "mainLine1": "数字和措辞",
+            "mainLine2": "你来核对",
+            "subtitleEn": "You still check it",
+            "enterLocalFrame": 0,
+            "enterDurationFrames": 1,
+            "align": "center",
+            "rect": {
+              "top": 560,
+              "height": 240
+            }
+          }
+        },
+        {
+          "type": "HostMascot",
+          "props": {
+            "corner": "right",
+            "state": "nod",
+            "peekAtLocalFrame": 20,
+            "peekDurationFrames": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "durationFrames": 96,
+      "mode": "dark",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "components": [
+        {
+          "type": "BeatPulseField",
+          "props": {
+            "seed": 808
+          }
+        },
+        {
+          "type": "TitleLockup",
+          "props": {
+            "mainLine1": "初稿交给它",
+            "mainLine2": "定稿归你",
+            "subtitleEn": "You make the final call",
+            "enterLocalFrame": 0,
+            "enterDurationFrames": 1,
+            "align": "center",
+            "rect": {
+              "top": 560,
+              "height": 240
+            }
+          }
+        },
+        {
+          "type": "HostMascot",
+          "props": {
+            "corner": "left",
+            "state": "blink",
+            "peekAtLocalFrame": 40,
+            "peekDurationFrames": 14
+          }
+        }
+      ]
+    }
+  ]
+}

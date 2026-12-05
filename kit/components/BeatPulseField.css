@@ -1,0 +1,7 @@
+.bpf-wrap {
+  overflow: hidden;
+}
+
+.bpf-canvas {
+  display: block;
+}

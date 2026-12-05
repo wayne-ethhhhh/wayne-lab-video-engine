@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>卡通风解说模板</title>
+
+<!--
+  正式出片与质检启动参数(原样保留,供下游渲染/截图命令直接复制):
+  --font-render-hinting=none --disable-lcd-text --force-device-scale-factor=1
+  --disable-accelerated-2d-canvas --disable-gpu-rasterization --use-gl=angle
+  --use-angle=swiftshader --enable-unsafe-swiftshader
+
+  四个全局 API(由 engine/stage.js 挂载到 window):
+    await window.loadProject(json)
+    window.renderAtFrame(i)
+    window.validateLayout()
+    window.getMediaSlotRect(i)
+
+  画布 1080x1920,30fps。根容器 overflow:hidden。
+  安全区 x 60..920、y 160..1500。视觉轴心 x=490。
+  追加 ?debug=1 查询参数可显示安全区红框、帧号、Bar:Beat、帧滑块。
+-->
+
+<link rel="stylesheet" href="design/fonts.css" />
+<link rel="stylesheet" href="design/tokens-cartoon.css" />
+<link rel="stylesheet" href="design/base.css" />
+
+<!-- 组件自身样式。按文件名与 components/*.js 一一对应,零打包,
+     直接以 <link> 引入,不经过任何构建步骤。 -->
+<link rel="stylesheet" href="components/FlatCharacter.css" />
+<link rel="stylesheet" href="components/DemoBadge.css" />
+<link rel="stylesheet" href="components/ProgressNav.css" />
+<link rel="stylesheet" href="components/TitleLockup.css" />
+<link rel="stylesheet" href="components/ChatCard.css" />
+<link rel="stylesheet" href="components/ShelfGrid.css" />
+<link rel="stylesheet" href="components/PriceTagPair.css" />
+<link rel="stylesheet" href="components/FourGrid.css" />
+<link rel="stylesheet" href="components/NumberSlam.css" />
+<link rel="stylesheet" href="components/PosterCard.css" />
+<link rel="stylesheet" href="components/CalendarStrip.css" />
+<link rel="stylesheet" href="components/StrikeRewrite.css" />
+<link rel="stylesheet" href="components/HostMascot.css" />
+<link rel="stylesheet" href="components/Caption.css" />
+<link rel="stylesheet" href="components/BeatPulseField.css" />
+<link rel="stylesheet" href="components/DataTable.css" />
+<link rel="stylesheet" href="components/StepFlow.css" />
+<link rel="stylesheet" href="components/PosterProcess.css" />
+</head>
+<body>
+  <!--
+    #viewport-frame 负责把 1080x1920 的 #stage-root 等比缩放适配到
+    浏览器窗口,这一层缩放只影响显示,不改变 engine 内部的坐标系
+    (engine/stage.js 与 engine/validator.js 全程只认 1080x1920 的
+    画布坐标,缩放系数在 validator 里换算消除)。
+  -->
+  <div id="viewport-frame">
+    <div id="stage-root"></div>
+  </div>
+
+  <script type="module">
+    import { loadProject } from './engine/stage.js';
+
+    function fitStageToViewport() {
+      const frame = document.getElementById('viewport-frame');
+      const stageW = 1080;
+      const stageH = 1920;
+      const availW = window.innerWidth;
+      const availH = window.innerHeight;
+      const scale = Math.min(availW / stageW, availH / stageH);
+      const stageRoot = document.getElementById('stage-root');
+      stageRoot.style.transform = `scale(${scale})`;
+      stageRoot.style.transformOrigin = 'top left';
+      frame.style.width = `${stageW * scale}px`;
+      frame.style.height = `${stageH * scale}px`;
+    }
+
+    window.addEventListener('resize', fitStageToViewport);
+    fitStageToViewport();
+
+    // ?manual=1  -> do not auto-load; the capture/QA scripts call window.loadProject(json) themselves.
+    // ?project=URL -> episode JSON to preview (default: the demo episode).
+    async function boot() {
+      const q = new URLSearchParams(location.search);
+      if (q.get('manual') === '1') return;
+      const res = await fetch(q.get('project') || '../examples/demo-episode/episode.json');
+      const json = await res.json();
+      await loadProject(json);
+      window.renderAtFrame(0);
+    }
+
+    boot().catch((err) => {
+      // 加载失败时在页面上留痕,方便下游质检快速定位,不吞错误。
+      const pre = document.createElement('pre');
+      pre.style.position = 'fixed';
+      pre.style.left = '0';
+      pre.style.top = '0';
+      pre.style.color = '#fff';
+      pre.style.background = '#900';
+      pre.style.padding = '12px';
+      pre.style.zIndex = '9999';
+      pre.textContent = `loadProject 失败: ${err && err.message ? err.message : err}`;
+      document.body.appendChild(pre);
+      // eslint-disable-next-line no-console
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

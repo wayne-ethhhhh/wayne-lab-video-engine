@@ -1,0 +1,21 @@
+.cap-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.cap-zh-canvas {
+  display: block;
+}
+
+.cap-en {
+  font-family: var(--cart-font-family-en);
+  font-weight: var(--cart-weight-body-bold);
+  font-size: 22px;
+  color: rgba(251, 250, 254, 0.82);
+  text-align: center;
+  max-width: 100%;
+  letter-spacing: 0.01em;
+}

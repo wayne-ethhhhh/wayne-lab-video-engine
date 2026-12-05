@@ -1,0 +1,80 @@
+.fg-wrap {
+  box-sizing: border-box;
+  /* 外层永不变换,不要在这里写 transform/transition。 */
+}
+
+.fg-inner {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.fg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+}
+
+.fg-card {
+  position: relative;
+  box-sizing: border-box;
+  border-radius: var(--cart-radius-card);
+  background: rgba(251,250,254,0.06);
+  border: 2px dashed rgba(251,250,254,0.3);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.fg-card-filled {
+  background: var(--cart-dark-card);
+  border: none;
+  box-shadow: var(--cart-shadow-contact);
+}
+
+.fg-fill-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.fg-icon-slot {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.fg-icon-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fg-title {
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-title);
+  font-size: 30px;
+  color: var(--cart-light-ink);
+}
+
+.fg-card:not(.fg-card-filled) .fg-title,
+.fg-card:not(.fg-card-filled) .fg-line {
+  color: transparent;
+}
+
+.fg-line {
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-medium);
+  font-size: 22px;
+  color: var(--cart-light-ink);
+  opacity: 0.78;
+  line-height: 1.3;
+  max-height: 58px;
+}

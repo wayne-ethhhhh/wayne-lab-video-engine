@@ -1,0 +1,59 @@
+.ns-wrap {
+  box-sizing: border-box;
+  /* 外层永不变换,不要在这里写 transform/transition。 */
+}
+
+.ns-inner {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden; /* 光核/压暗层裁在 inner 自身范围内,不外溢 */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  will-change: auto;
+}
+
+.ns-dim-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  border-radius: var(--cart-radius-card-lg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ns-impact-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--cart-radius-card-lg);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+.ns-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-bold);
+  font-size: 26px;
+  color: var(--cart-light-ink);
+  opacity: 0.72;
+  margin-bottom: 8px;
+}
+
+.ns-value {
+  position: relative;
+  z-index: 1;
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-title);
+  font-size: 128px;
+  line-height: 1.05;
+  color: var(--cart-light-ink);
+}
+
+.ns-inner.ns-hit .ns-label,
+.ns-inner.ns-hit .ns-value {
+  color: var(--cart-blue);
+}

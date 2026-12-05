@@ -1,0 +1,70 @@
+.pp-wrap {
+  box-sizing: border-box;
+  /* 外层永不变换,不要在这里写 transform/transition。 */
+}
+
+.pp-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--cart-radius-card-lg);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--cart-shadow-contact);
+  overflow: hidden;
+  box-sizing: border-box;
+  will-change: auto;
+}
+
+.pp-stage-label {
+  position: absolute;
+  right: 20px;
+  top: 16px;
+  font-family: var(--cart-font-family-en);
+  font-weight: var(--cart-weight-body-bold);
+  font-size: 18px;
+  color: var(--cart-light-ink);
+  opacity: 0.55;
+  z-index: 2;
+}
+
+.pp-title-slot {
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--cart-radius-pill);
+  background: rgba(255,255,255,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-bold);
+  font-size: 20px;
+  color: var(--cart-light-ink);
+}
+
+.pp-art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  min-height: 0;
+}
+
+.pp-art-svg {
+  width: 72%;
+  height: 72%;
+  overflow: visible;
+}
+
+.pp-bouquet-group {
+  will-change: auto;
+}
+
+.pp-price-slot-host {
+  height: 56px;
+  flex-shrink: 0;
+  /* 本身不画任何内容——StrikeRewrite(mode:"inline")贴这块地方的
+     getPriceBarRect() 坐标,在同一块空间里自己画划线/改写层。 */
+}

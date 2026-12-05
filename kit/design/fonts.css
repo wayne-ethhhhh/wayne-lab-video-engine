@@ -1,0 +1,4 @@
+/* Bundled OFL font subsets (glyphs used by the demo + kit defaults only).
+   For other text, replace with the full Noto Sans SC or any font you may license. */
+@font-face { font-family: "Noto Sans SC"; font-weight: 500 699; src: url("../fonts/NotoSansSC-Medium.subset.otf") format("opentype"); }
+@font-face { font-family: "Noto Sans SC"; font-weight: 700 900; src: url("../fonts/NotoSansSC-Black.subset.otf") format("opentype"); }

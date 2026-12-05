@@ -1,0 +1,88 @@
+{
+ "pass": true,
+ "checks": {
+  "frames": {
+   "pass": true,
+   "expected": 882,
+   "found": 882,
+   "missing": [],
+   "extra": [],
+   "bad": []
+  },
+  "assets": {
+   "pass": true,
+   "missingComponents": [],
+   "missingFonts": [],
+   "hasVideo": true,
+   "hasAudio": true,
+   "audioMaxVolumeDb": -1.8
+  },
+  "duration": {
+   "pass": true,
+   "expectedSec": 29.4,
+   "videoSec": 29.4,
+   "audioSec": 29.4,
+   "size": [
+    1080,
+    1920
+   ],
+   "fps": "30/1"
+  },
+  "loudness": {
+   "pass": true,
+   "integratedLUFS": -14.09,
+   "truePeakDBTP": -1.15
+  },
+  "safe_area": {
+   "pass": true,
+   "framesChecked": 882,
+   "failures": []
+  },
+  "determinism": {
+   "pass": true,
+   "forward": {
+    "pass": true,
+    "tested": 72,
+    "fail": []
+   },
+   "reverse": {
+    "pass": true,
+    "tested": 72,
+    "fail": []
+   },
+   "sameFrameTwice": {
+    "pass": true,
+    "tested": 72,
+    "fail": []
+   },
+   "jump": {
+    "pass": true,
+    "tested": 72,
+    "fail": []
+   },
+   "coldStart": {
+    "pass": true,
+    "tested": 11,
+    "fail": []
+   }
+  },
+  "subtitles": {
+   "pass": true,
+   "captions": 7,
+   "scheduleGapsOrOverlaps": [],
+   "overflowFrames": []
+  },
+  "bg_shake": {
+   "pass": true,
+   "threshold": 0.5,
+   "maxOutsideTransitions": 0.05580013990402222,
+   "violations": []
+  },
+  "slam": {
+   "pass": true,
+   "slamFrame": 510,
+   "peakFrame": 510,
+   "diffAtSlam": 22.41303253173828
+  }
+ }
+}

@@ -1,0 +1,108 @@
+/*
+ * 基础版式。只做结构性的排版规则,不碰颜色(颜色全部来自
+ * tokens-cartoon.css 的 --cart-* 变量)。
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  font-family: var(--cart-font-family);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#viewport-frame {
+  position: relative;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/*
+ * #stage-root 永远是 1080x1920 的绝对坐标系,缩放只通过 transform:scale
+ * 在显示层完成,engine 内部的一切坐标计算(安全区、拍点触发、
+ * getMediaSlotRect 等)都按未缩放前的 1080x1920 数值进行。
+ */
+#stage-root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #000;
+  will-change: auto;
+}
+
+#scene-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sc-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sc-component {
+  position: absolute;
+  inset: 0;
+}
+
+/* 亮场 / 暗场底色由场景容器统一设置,组件自身不重复铺底,
+   避免同一镜里出现"组件底 + 场景底"两套背景叠加导致的对半切错觉。 */
+.sc-scene[data-scene-mode="light"] {
+  background: var(--cart-light-bg-paper);
+}
+.sc-scene[data-scene-mode="dark"] {
+  background: var(--cart-dark-bg-void);
+}
+
+/* 安全区内的通用文本盒子基类:组件可以直接复用这个类名,
+   保证 clientHeight/clientWidth 的计算口径一致。 */
+.cart-text-box {
+  overflow: hidden;
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+/* 顶栏专用:位于 y 160..208,留出与主舞台之间的呼吸空间。 */
+#overlay-progressnav {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  pointer-events: none;
+}
+
+/* 演示数据角标容器:角标自身的定位由 DemoBadge.css 负责,
+   这里只保证容器铺满整个画布,方便角标在安全区内自由摆放。 */
+#demo-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  pointer-events: none;
+}
+
+/* 调试面板内允许使用 transition(仅调试态可见),正式画面任何时候
+   都不会加载这段样式之外的过渡效果。 */
+#debug-panel {
+  font-family: var(--cart-font-family-en);
+}
+
+/* 固定光效画布的合成层，首次闪光前后以相同方式绘制透明覆盖层。 */
+#l2-canvas {
+  will-change: transform;
+}

@@ -1,0 +1,23 @@
+.fc-root {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.fc-svg {
+  display: block;
+  overflow: visible;
+}
+
+.fc-label {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-bold);
+  font-size: 0.28em;
+  color: var(--cart-mascot-outline);
+  pointer-events: none;
+  user-select: none;
+}

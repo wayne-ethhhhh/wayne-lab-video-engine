@@ -1,0 +1,90 @@
+.sr-wrap {
+  box-sizing: border-box;
+}
+
+/* ---------- standalone 模式(保留供其他正片用) ---------- */
+
+.sr-mode-standalone {
+  padding: 24px 28px;
+  border-radius: var(--cart-radius-card);
+  background: rgba(255,255,255,0.88);
+  box-shadow: var(--cart-shadow-contact);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sr-old-row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sr-old-text {
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-title);
+  font-size: 40px;
+  color: var(--cart-light-ink);
+  letter-spacing: 0.06em;
+}
+
+.sr-strike-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sr-new-row {
+  margin-top: 4px;
+}
+
+.sr-new-text {
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-title);
+  font-size: 44px;
+  color: var(--cart-blue);
+}
+
+/* ---------- inline 模式:贴合 PosterCard 价格槛位,同一块地方自己变 ---------- */
+
+.sr-mode-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sr-inline-stack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.sr-inline-old-text,
+.sr-inline-new-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-title);
+  font-size: 28px;
+  color: #FFFFFF;
+}
+
+.sr-inline-strike-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}

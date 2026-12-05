@@ -1,0 +1,48 @@
+.ptp-wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  box-sizing: border-box;
+}
+
+.ptp-tag {
+  flex: 1;
+  border-radius: var(--cart-radius-card);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--cart-shadow-contact);
+  box-sizing: border-box;
+}
+
+.ptp-tone-red {
+  background: var(--cart-tag-red-bg);
+  color: var(--cart-tag-red-fg);
+}
+
+.ptp-tone-plain {
+  background: var(--cart-tag-plain-bg);
+  color: var(--cart-tag-plain-fg);
+}
+
+.ptp-label {
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-medium);
+  font-size: 22px;
+  opacity: 0.78;
+  margin-bottom: 8px;
+}
+
+.ptp-value {
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-title);
+  font-size: 56px;
+  line-height: 1.1;
+}
+
+.ptp-unit {
+  font-family: var(--cart-font-family);
+  font-weight: var(--cart-weight-body-medium);
+  font-size: 20px;
+  opacity: 0.78;
+  margin-top: 6px;
+}

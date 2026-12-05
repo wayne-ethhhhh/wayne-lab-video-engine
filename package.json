@@ -1,0 +1,16 @@
+{
+  "name": "wayne-lab-video-engine",
+  "version": "0.1.0",
+  "description": "Deterministic 1080x1920 short-video render engine: DOM/CSS components, frame-exact capture, ffmpeg mux, machine QA.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "WAYNE LAB (@Wayne_ethhhhh)",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "mux": "python3 scripts/mux.py",
+    "qa": "node scripts/qa_browser.mjs && python3 scripts/qa.py",
+    "demo": "bash scripts/demo.sh"
+  },
+  "dependencies": { "playwright-core": "1.52.0" }
+}
